@@ -18,17 +18,14 @@ const update = typeof req.body === "string"
 ? JSON.parse(req.body)
 : req.body;
 
-const message = update?.message;
-const chatId = message?.chat?.id;
+const message = update && update.message;
+const chatId = message && message.chat && message.chat.id;
 
 if (chatId) {
   let reply;
 
   if (message.photo) {
-    const cells = Array.from(
-      { length: 25 },
-      (_, i) => i + 1
-    );
+    const cells = Array.from({ length: 25 }, (_, i) => i + 1);
 
     for (let i = cells.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -52,12 +49,9 @@ if (chatId) {
   }
 
   const response = await fetch(
-   sage?.chat?.id;
+   tId = message && message.chat && message.chat.id;
 
-if (chatId) {
-  let reply;
-
-  if (m
+i
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -69,7 +63,7 @@ if (chatId) {
   );
 
   if (!response.ok) {
-    throw new Error("Telegram no pudo enviar el mensaje");
+    console.error("Error enviando mensaje a Telegram:", await response.text());
   }
 }
 
