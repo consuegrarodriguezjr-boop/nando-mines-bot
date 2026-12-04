@@ -10,16 +10,14 @@ return res.status(405).send("Método no permitido");
 const token = process.env.TELEGRAM_BOT_TOKEN;
 
 if (!token) {
+console.error("Falta TELEGRAM_BOT_TOKEN");
 return res.status(500).send("Falta configurar el token");
 }
 
 try {
-const update = typeof req.body === "string"
-? JSON.parse(req.body)
-: req.body;
-
-const message = update && update.message;
-const chatId = message && message.chat && message.chat.id;
+const update = req.body || {};
+const message = update.message;
+const chatId = message ? message.chat.id : null;
 
 if (chatId) {
   let reply;
@@ -32,15 +30,17 @@ if (chatId) {
       [cells[i], cells[j]] = [cells[j], cells[i]];
     }
 
-    const suggestions = cells.slice(0, 3).map(n =>
-      `${"ABCDE"[(n - 1) % 5]}${Math.floor((n - 1) / 5) + 1}`
-    );
+    const suggestions = cells.slice(0, 3).map(function(n) {
+      const column = "ABCDE"[(n - 1) % 5];
+      const row = Math.floor((n - 1) / 5) + 1;
+      return column + row;
+    });
 
     reply =
       "📸 ¡Captura recibida!\n\n" +
       "🎯 Tres sugerencias aleatorias:\n" +
       suggestions.join(", ") +
-      "\n\n⚠️ No son casillas seguras ni predicen dónde están las minas.";
+      "\n\n⚠️ Son sugerencias aleatorias, no casillas seguras ni predicciones.";
   } else {
     reply =
       "¡Hola! 👋 Soy Nando Mines 5x5.\n\n" +
@@ -48,13 +48,13 @@ if (chatId) {
       "⚠️ No puedo detectar minas ocultas ni garantizar resultados.";
   }
 
-  const response = await fetch(
-   tId = message && message.chat && message.chat.id;
-
-i
+  const telegramResponse = await fetch(
+    "https://api.telegram.org/bot" + token + "/sendMessage",
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({
         chat_id: chatId,
         text: reply
@@ -62,8 +62,8 @@ i
     }
   );
 
-  if (!response.ok) {
-    console.error("Error enviando mensaje a Telegram:", await response.text());
+  if (!telegramResponse.ok) {
+    console.error("Error de Telegram:", await telegramResponse.text());
   }
 }
 
