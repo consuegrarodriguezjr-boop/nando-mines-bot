@@ -1,4 +1,4 @@
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
 if (req.method === "GET") {
 return res.status(200).send("BOT ACTIVO");
 }
@@ -30,11 +30,12 @@ if (chatId) {
       (_, i) => i + 1
     );
 
-    const selected = cells
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3);
+    for (let i = cells.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cells[i], cells[j]] = [cells[j], cells[i]];
+    }
 
-    const suggestions = selected.map(n =>
+    const suggestions = cells.slice(0, 3).map(n =>
       `${"ABCDE"[(n - 1) % 5]}${Math.floor((n - 1) / 5) + 1}`
     );
 
@@ -50,11 +51,13 @@ if (chatId) {
       "⚠️ No puedo detectar minas ocultas ni garantizar resultados.";
   }
 
-  await fetch(
-   st chatId = message?.chat?.id;
+  const response = await fetch(
+   sage?.chat?.id;
 
 if (chatId) {
-  let 
+  let reply;
+
+  if (m
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -64,10 +67,15 @@ if (chatId) {
       })
     }
   );
+
+  if (!response.ok) {
+    throw new Error("Telegram no pudo enviar el mensaje");
+  }
 }
 
 return res.status(200).json({ ok: true });
 } catch (error) {
-return res.status(500).json({ ok: false });
+console.error("Error del webhook:", error);
+return res.status(200).json({ ok: true });
 }
-}
+};
